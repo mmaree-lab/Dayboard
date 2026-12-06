@@ -1,0 +1,69 @@
+[
+  {
+    "date": "2026-12-04",
+    "end": "2027-01-17",
+    "cat": "shop",
+    "emirate": "dubai",
+    "en": "Dubai Shopping Festival (32nd edition)",
+    "ar": "مهرجان دبي للتسوق (الدورة ٣٢)",
+    "hi": "दुबई शॉपिंग फेस्टिवल (32वाँ संस्करण)",
+    "loc": {
+      "en": "Dubai, across the city",
+      "ar": "دبي، في مختلف المواقع",
+      "hi": "दुबई, शहर भर में"
+    },
+    "src": "Dubai Media Office",
+    "source_url": "https://mediaoffice.ae/en/news/2026/novemebr/23-11/dubai-shopping-festival-unveils-45-day-programme-of-entertainment",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2026-12-07",
+    "end": "2026-12-10",
+    "cat": "biz",
+    "emirate": "abudhabi",
+    "en": "Abu Dhabi Finance Week",
+    "ar": "أسبوع أبوظبي المالي",
+    "hi": "अबू धाबी फ़ाइनेंस वीक",
+    "loc": {
+      "en": "Al Maryah Island, Abu Dhabi",
+      "ar": "جزيرة المارية، أبوظبي",
+      "hi": "अल मरिया आइलैंड, अबू धाबी"
+    },
+    "src": "Khaleej Times",
+    "source_url": "https://khaleejtimes.com/uae/whats-new-uae-december-2026-national-day-new-years-eve",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2026-12-19",
+    "cat": "sport",
+    "emirate": "dubai",
+    "en": "Hatta Glow Run (3 km)",
+    "ar": "سباق هتا المضيء (3 كم)",
+    "hi": "हत्ता ग्लो रन (3 किमी)",
+    "loc": {
+      "en": "Hatta, Dubai",
+      "ar": "حتا، دبي",
+      "hi": "हत्ता, दुबई"
+    },
+    "src": "Gulf News",
+    "source_url": "https://gulfnews.com/1.500770782",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-01-09",
+    "end": "2027-01-10",
+    "cat": "cars",
+    "emirate": "dubai",
+    "en": "Middle East Cars & Bikes Week",
+    "ar": "أسبوع الشرق الأوسط للسيارات والدراجات",
+    "hi": "मिडिल ईस्ट कार्स एंड बाइक्स वीक",
+    "loc": {
+      "en": "Dubai Studio City",
+      "ar": "دبي ستوديو سيتي",
+      "hi": "दुबई स्टूडियो सिटी"
+    },
+    "src": "Dubai Media Office",
+    "source_url": "https://mediaoffice.ae/en/news/2026/novemebr/23-11/dubai-shopping-festival-unveils-45-day-programme-of-entertainment",
+    "reviewed_by": ""
+  }
+]

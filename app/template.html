@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dayboard</title>
+<style>
+  :root { --bg:#f4f5f8; --card:#fff; --text:#15171c; --muted:#6b7280; --primary:#0b6e4f; --gold:#c9a227; --silver:#8a949e; --oil:#2b2b2b; --up:#16a34a; --down:#dc2626; --warn:#92400e; --warnbg:#fef3c7; --r:18px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1115; --card:#1a1d24; --text:#f3f4f6; --muted:#9ca3af; --primary:#22c55e; --oil:#e5e7eb; --warn:#fde68a; --warnbg:#3b2f0b; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif; background:#d9dce3; display:flex; justify-content:center; min-height:100vh; color:var(--text); }
+  .phone { width:390px; max-width:100%; height:844px; background:var(--bg); position:relative; overflow:hidden; border-radius:36px; box-shadow:0 20px 50px rgba(0,0,0,.2); display:flex; flex-direction:column; }
+  .top { padding:52px 18px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .top h1 { font-size:20px; font-weight:800; }
+  .top .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .icon-btn { width:38px; height:38px; border-radius:12px; background:var(--card); border:none; display:grid; place-items:center; cursor:pointer; color:var(--text); }
+  .icon-btn svg { width:20px; height:20px; }
+  .back { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--primary); font-weight:700; background:none; border:none; cursor:pointer; font-family:inherit; }
+  .content { flex:1; overflow-y:auto; padding:0 18px 100px; }
+  .content::-webkit-scrollbar { display:none; }
+  .lang-switch { display:flex; background:var(--card); border-radius:12px; padding:3px; }
+  .lang-switch button { border:none; background:transparent; color:var(--muted); font-size:12px; font-weight:700; padding:6px 8px; border-radius:9px; cursor:pointer; font-family:inherit; }
+  .lang-switch button.on { background:var(--primary); color:#fff; }
+  h2.sec { font-size:15px; font-weight:700; margin:18px 2px 10px; display:flex; justify-content:space-between; align-items:center; }
+  h2.sec a { font-size:13px; color:var(--primary); font-weight:600; cursor:pointer; text-decoration:none; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card { background:var(--card); border-radius:var(--r); padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .card.tap { cursor:pointer; }
+  .card.wide { grid-column:span 2; }
+  .lbl { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .val { font-size:22px; font-weight:800; direction:ltr; text-align:start; margin-top:4px; }
+  .unit { font-size:11px; color:var(--muted); }
+  .chg { font-size:12px; font-weight:700; direction:ltr; }
+  .up { color:var(--up); } .down { color:var(--down); }
+  .spark { width:100%; height:40px; margin-top:6px; }
+  .holiday { background:linear-gradient(135deg,var(--primary),#0f8f68); color:#fff; border-radius:var(--r); padding:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; }
+  .holiday .big { font-size:34px; font-weight:800; line-height:1; text-align:center; }
+  .holiday small { opacity:.85; font-size:12px; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(127,127,127,.15); font-size:14px; gap:8px; }
+  .row:last-child { border:none; }
+  .pill { font-size:12px; font-weight:700; background:rgba(127,127,127,.12); padding:3px 8px; border-radius:8px; direction:ltr; white-space:nowrap; }
+  .num { direction:ltr; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:8px 4px; border-bottom:1px solid rgba(127,127,127,.15); text-align:start; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  td.n, th.n { text-align:end; direction:ltr; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:6px; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex-shrink:0; border:1px solid rgba(127,127,127,.25); background:var(--card); color:var(--text); font-size:13px; padding:7px 14px; border-radius:20px; cursor:pointer; font-family:inherit; }
+  .chip.on { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .event { display:flex; gap:12px; align-items:flex-start; padding:12px; background:var(--card); border-radius:14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .datebox { width:54px; text-align:center; background:rgba(11,110,79,.1); color:var(--primary); border-radius:12px; padding:6px 0; flex-shrink:0; font-size:11px; }
+  .datebox b { display:block; font-size:16px; line-height:1.2; }
+  .event h4 { font-size:14px; line-height:1.4; }
+  .event p { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .tag { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; margin-top:6px; }
+  .tag.ok { background:rgba(22,163,74,.12); color:var(--up); }
+  .tag.exp { background:var(--warnbg); color:var(--warn); }
+  .note { font-size:11px; color:var(--warn); background:var(--warnbg); padding:9px 11px; border-radius:10px; margin-bottom:12px; line-height:1.6; }
+  .src { font-size:11px; color:var(--muted); line-height:1.7; margin-top:12px; }
+  .toggle-row { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(127,127,127,.15); font-size:14px; }
+  .switch { width:44px; height:26px; background:rgba(127,127,127,.35); border-radius:13px; position:relative; cursor:pointer; border:none; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:.2s; }
+  .switch.on { background:var(--primary); }
+  .switch.on::after { left:21px; }
+  [dir="rtl"] .switch::after { left:auto; right:3px; }
+  [dir="rtl"] .switch.on::after { right:21px; left:auto; }
+  nav { position:absolute; bottom:0; left:0; right:0; height:84px; background:var(--card); border-top:1px solid rgba(127,127,127,.15); display:flex; justify-content:space-around; padding-top:10px; }
+  nav button { background:none; border:none; font-size:11px; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; font-family:inherit; flex:1; }
+  nav button.on { color:var(--primary); font-weight:700; }
+  nav svg { width:22px; height:22px; }
+  .formula { font-size:12px; color:var(--muted); background:rgba(127,127,127,.08); padding:10px; border-radius:10px; direction:ltr; text-align:start; line-height:1.6; margin-top:8px; }
+  svg.chart { width:100%; height:120px; margin-top:8px; }
+  .axis { font-size:10px; fill:var(--muted); }
+</style>
+</head>
+<body>
+<div class="phone" id="app"></div>
+
+<script>
+/* ---------- VERIFIED DATA (checked Dec 4-5, 2026) ---------- */
+const DATA = window.DAYBOARD_DATA || {
+  asOf: "4 Dec 2026",
+  // Fuel: announced 30 Nov 2026 by the Gasoline and Diesel Prices Follow-up Committee, effective 1-31 Dec 2026, AED per litre
+  fuel: [
+    { key:"s98", nov:4.16, dec:3.28 },
+    { key:"s95", nov:4.04, dec:3.16 },
+    { key:"e91", nov:3.97, dec:3.09 },
+    { key:"dsl", nov:4.75, dec:4.24 }
+  ],
+  // Gold 24K/22K/21K/18K in Dubai at market open Fri 4 Dec 2026 (Dubai Jewellery Group data via Khaleej Times), AED per gram
+  gold: { "24":442.75, "22":410, "21":393, "18":337 },
+  goldHist: [ {d:"19 Nov",v:448.75}, {d:"23 Nov",v:434.75}, {d:"27 Nov",v:438.00}, {d:"1 Dec",v:438.50}, {d:"3 Dec",v:440.25}, {d:"4 Dec",v:442.75} ],
+  spotGoldUSD: 3670, // USD per oz, 4 Dec 2026 (Khaleej Times)
+  spotSilverUSD: 44.16, // USD per oz, 4 Dec 2026
+  silverHist: [ {d:"1 Dec",v:43.48}, {d:"4 Dec",v:44.16} ],
+  brentHist: [ {d:"1 Dec",v:94.79}, {d:"2 Dec",v:95.33}, {d:"3 Dec",v:92.94} ], // USD per barrel, ICE front-month settlements (Dow Jones)
+  // Fixed-date holiday is confirmed; Islamic holidays depend on moon sighting and are expected only
+  holidays: [
+    { date:"2027-01-01", en:"New Year's Day", ar:"رأس السنة الميلادية", hi:"नववर्ष दिवस", dates:{en:"Fri 1 Jan 2027",ar:"الجمعة ١ يناير ٢٠٢٧",hi:"शुक्र 1 जनवरी 2027"}, status:"ok" },
+    { date:"2027-03-09", en:"Eid Al Fitr", ar:"عيد الفطر", hi:"ईद अल-फ़ितर", dates:{en:"9–11 Mar 2027 (expected)",ar:"٩–١١ مارس ٢٠٢٧ (متوقع)",hi:"9–11 मार्च 2027 (अपेक्षित)"}, status:"exp" },
+    { date:"2027-05-15", en:"Eid Al Adha", ar:"عيد الأضحى", hi:"ईद अल-अज़हा", dates:{en:"15–18 May 2027 (expected)",ar:"١٥–١٨ مايو ٢٠٢٧ (متوقع)",hi:"15–18 मई 2027 (अपेक्षित)"}, status:"exp" },
+    { date:"2027-08-14", en:"Prophet's Birthday", ar:"المولد النبوي الشريف", hi:"पैगंबर का जन्मदिन", dates:{en:"14 Aug 2027 (expected)",ar:"١٤ أغسطس ٢٠٢٧ (متوقع)",hi:"14 अगस्त 2027 (अपेक्षित)"}, status:"exp" },
+    { date:"2027-12-02", en:"Eid Al Etihad (National Day)", ar:"عيد الاتحاد", hi:"ईद अल-इत्तिहाद (राष्ट्रीय दिवस)", dates:{en:"2–3 Dec 2027 (expected)",ar:"٢–٣ ديسمبر ٢٠٢٧ (متوقع)",hi:"2–3 दिसंबर 2027 (अपेक्षित)"}, status:"exp" }
+  ],
+  // Events from official calendars and press (Dubai Media Office, DFRE, Gulf News, Khaleej Times)
+  events: [
+    { date:"2026-12-04", end:"2027-01-17", cat:"shop", emirate:"dubai", en:"Dubai Shopping Festival (32nd edition)", ar:"مهرجان دبي للتسوق (الدورة ٣٢)", hi:"दुबई शॉपिंग फेस्टिवल (32वाँ संस्करण)", loc:{en:"Dubai, across the city",ar:"دبي، في مختلف المواقع",hi:"दुबई, शहर भर में"}, src:"Dubai Media Office" },
+    { date:"2026-12-04", cat:"music", emirate:"dubai", en:"Rashed Al Majed concert", ar:"حفل راشد الماجد", hi:"राशिद अल-माजिद कॉन्सर्ट", loc:{en:"Coca-Cola Arena, Dubai",ar:"كوكا كولا أرينا، دبي",hi:"कोका-कोला एरिना, दुबई"}, src:"Gulf News" },
+    { date:"2026-12-07", end:"2026-12-10", cat:"biz", emirate:"abudhabi", en:"Abu Dhabi Finance Week", ar:"أسبوع أبوظبي المالي", hi:"अबू धाबी फ़ाइनेंस वीक", loc:{en:"Al Maryah Island, Abu Dhabi",ar:"جزيرة المارية، أبوظبي",hi:"अल मरिया आइलैंड, अबू धाबी"}, src:"Khaleej Times" },
+    { date:"2026-12-07", cat:"food", emirate:"dubai", en:"Dubai Chefs' Favourites (weekly series)", ar:"المفضلة لدى الطهاة في دبي (سلسلة أسبوعية)", hi:"दुबई शेफ़्स' फ़ेवरेट्स (साप्ताहिक श्रृंखला)", loc:{en:"Across Dubai",ar:"في مختلف أنحاء دبي",hi:"पूरे दुबई में"}, src:"Dubai Media Office" },
+    { date:"2026-12-12", end:"2026-12-13", cat:"culture", emirate:"abudhabi", en:"Stargazing and telescope viewing", ar:"جلسات مراقبة النجوم بالتلسكوب", hi:"तारे देखने का कार्यक्रम (टेलीस्कोप)", loc:{en:"Al Khatim desert, Abu Dhabi",ar:"صحراء الخاطم، أبوظبي",hi:"अल खातिम रेगिस्तान, अबू धाबी"}, src:"Gulf News" },
+    { date:"2026-12-19", cat:"sport", emirate:"dubai", en:"Hatta Glow Run (3 km)", ar:"سباق هتا المضيء (3 كم)", hi:"हत्ता ग्लो रन (3 किमी)", loc:{en:"Hatta, Dubai",ar:"حتا، دبي",hi:"हत्ता, दुबई"}, src:"Dubai Media Office" },
+    { date:"2027-01-09", end:"2027-01-10", cat:"cars", emirate:"dubai", en:"Middle East Cars & Bikes Week", ar:"أسبوع الشرق الأوسط للسيارات والدراجات", hi:"मिडिल ईस्ट कार्स एंड बाइक्स वीक", loc:{en:"Dubai Studio City",ar:"دبي ستوديو سيتي",hi:"दुबई स्टूडियो सिटी"}, src:"Dubai Media Office" }
+  ]
+};
+
+/* ---------- TRANSLATIONS ---------- */
+const T = {
+  en: {
+    dir:"ltr", tagline:"Everything for today, on one board",
+    home:"Home", metals:"Metals & Oil", fuel:"Fuel", events:"Events", holidays:"Holidays", settings:"Settings",
+    prices:"Today's prices", viewAll:"View all", nextHoliday:"Next holiday", pendingReview:"Pending review", noHoliday:"No confirmed holiday yet. Awaiting review.", daysLeft:"days left",
+    gold:"Gold 24K", silver:"Silver", brent:"Brent crude", perGram:"AED / gram", perBarrel:"USD / barrel", perOz:"AED / oz (spot)",
+    fuelTitle:"Fuel prices", fuelMonth:"December 2026 · applies 1–31 Dec", nov:"Nov", dec:"Dec", change:"Change",
+    grade:"Grade", fuelNote:"Prices are set monthly by the Gasoline and Diesel Prices Follow-up Committee, announced on the last day of the month. Next update expected 31 Dec 2026 for January 2027.",
+    s98:"Super 98", s95:"Special 95", e91:"E-Plus 91", dsl:"Diesel", unitL:"AED / litre",
+    metalsTitle:"Gold, silver and oil", goldTitle:"Gold in Dubai", goldKarat:"Karat", goldPrice:"AED / gram",
+    spot:"Spot price", silverTitle:"Silver", silverCalc:"Estimated AED / gram from spot", silverFormula:"Price per oz (AED) ÷ 31.1035 = AED per gram",
+    brentTitle:"Brent crude", brentNote:"Latest settlements found: ICE front-month, Dow Jones.",
+    eventsTitle:"Events", all:"All", shop:"Shopping", music:"Music", culture:"Culture", sport:"Sports", biz:"Business", food:"Food", cars:"Cars",
+    emAll:"All emirates", dubai:"Dubai", abudhabi:"Abu Dhabi",
+    holidaysTitle:"Public holidays 2027", confirmed:"Confirmed", expected:"Expected",
+    holNote:"Islamic holidays depend on the moon sighting and the official Cabinet announcement. Dates shown as expected may change. Items marked Pending review are not yet checked by a person.",
+    settingsTitle:"Settings", language:"Language", notif:"Notifications", notifGold:"Gold price alerts", notifFuel:"Fuel price announcements", notifHol:"Holiday reminders (1 week before)", emirate:"Preferred emirate",
+    sources:"Sources", verified:"Verified", updated:"Data as of", sourceNote:"Gold: Dubai Jewellery Group, Dubai retail open rate, via Khaleej Times · Silver and gold ounce: spot USD via Khaleej Times, converted at 3.6725 AED/USD · Oil: ICE Brent front-month settlement via Dow Jones · Fuel: UAE Gasoline and Diesel Prices Follow-up Committee via WAM · Holidays and events: pending review",
+    infoOnly:"For information only. Not investment advice.",
+    sample:"Demo build: prices verified on 4–5 Dec 2026. Automatic daily updates need the backend (see notes).",
+    back:"Back", open:"Open", days:"days", weekday:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+  },
+  ar: {
+    dir:"rtl", tagline:"كل يوم، في لوحة واحدة",
+    home:"الرئيسية", metals:"المعادن والنفط", fuel:"الوقود", events:"الفعاليات", holidays:"العطل", settings:"الإعدادات",
+    prices:"أسعار اليوم", viewAll:"عرض الكل", nextHoliday:"العطلة القادمة", pendingReview:"بانتظار المراجعة", noHoliday:"لا توجد عطلة مؤكدة بعد، بانتظار المراجعة.", daysLeft:"يوم متبقٍّ",
+    gold:"الذهب عيار ٢٤", silver:"الفضة", brent:"خام برنت", perGram:"درهم / غرام", perBarrel:"دولار / برميل", perOz:"درهم / أونصة (سبوت)",
+    fuelTitle:"أسعار الوقود", fuelMonth:"ديسمبر ٢٠٢٦ · تطبق من ١ إلى ٣١ ديسمبر", nov:"نوفمبر", dec:"ديسمبر", change:"التغير",
+    grade:"النوع", fuelNote:"تُحدد الأسعار شهرياً من لجنة متابعة أسعار البنزين والديزل، وتُعلن في آخر يوم من الشهر. التحديث القادم متوقع في ٣١ ديسمبر ٢٠٢٦ لشهر يناير ٢٠٢٧.",
+    s98:"سوبر ٩٨", s95:"سبيشل ٩٥", e91:"إي بلس ٩١", dsl:"ديزل", unitL:"درهم / لتر",
+    metalsTitle:"الذهب والفضة والنفط", goldTitle:"الذهب في دبي", goldKarat:"العيار", goldPrice:"درهم / غرام",
+    spot:"السعر الفوري", silverTitle:"الفضة", silverCalc:"تقدير سعر الغرام بالدرهم من السعر الفوري", silverFormula:"سعر الأونصة بالدرهم ÷ ٣١.١٠٣٥ = درهم للغرام",
+    brentTitle:"خام برنت", brentNote:"آخر أسعار التسوية المتوفرة: العقد الأمامي في ICE، عبر Dow Jones.",
+    eventsTitle:"الفعاليات", all:"الكل", shop:"تسوق", music:"موسيقى", culture:"ثقافة", sport:"رياضة", biz:"أعمال", food:"طعام", cars:"سيارات",
+    emAll:"كل الإمارات", dubai:"دبي", abudhabi:"أبوظبي",
+    holidaysTitle:"العطل الرسمية ٢٠٢٧", confirmed:"مؤكدة", expected:"متوقعة",
+    holNote:"العطل الهجرية تعتمد على رؤية الهلال والإعلان الرسمي من مجلس الوزراء، والتواريخ المتوقعة قد تتغير. العناصر المعلّمة «بانتظار المراجعة» لم يراجعها شخص بعد.",
+    settingsTitle:"الإعدادات", language:"اللغة", notif:"الإشعارات", notifGold:"تنبيهات أسعار الذهب", notifFuel:"إعلانات أسعار الوقود", notifHol:"تذكير بالعطل (قبل أسبوع)", emirate:"الإمارة المفضلة",
+    sources:"المصادر", verified:"آخر تحقق", updated:"البيانات حتى", sourceNote:"الذهب: مجموعة دبي للمجوهرات، سعر السوق في الافتتاح، عبر Khaleej Times · الفضة والأونصة: السعر الفوري بالدولار عبر Khaleej Times، محوّل بسعر 3.6725 درهم للدولار · النفط: تسوية خام برنت من ICE عبر Dow Jones · الوقود: لجنة متابعة أسعار البنزين والديزل عبر وام · العطل والفعاليات: بانتظار المراجعة",
+    infoOnly:"للمعلومات فقط، وليست نصيحة استثمارية.",
+    sample:"نسخة تجريبية: الأسعار تم التحقق منها في ٤–٥ ديسمبر ٢٠٢٦. التحديث اليومي التلقائي يحتاج خلفية (انظر الملاحظات).",
+    back:"رجوع", open:"فتح", days:"يوم", weekday:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"]
+  },
+  hi: {
+    dir:"ltr", tagline:"आज की हर जानकारी, एक जगह",
+    home:"होम", metals:"सोना-चांदी व तेल", fuel:"ईंधन", events:"कार्यक्रम", holidays:"अवकाश", settings:"सेटिंग्स",
+    prices:"आज के भाव", viewAll:"सभी देखें", nextHoliday:"अगला अवकाश", pendingReview:"समीक्षा बाकी", noHoliday:"अभी कोई पुष्ट अवकाश नहीं है। समीक्षा बाकी है।", daysLeft:"दिन शेष",
+    gold:"सोना 24K", silver:"चांदी", brent:"ब्रेंट क्रूड", perGram:"AED प्रति ग्राम", perBarrel:"USD प्रति बैरल", perOz:"AED प्रति औंस (स्पॉट)",
+    fuelTitle:"ईंधन के दाम", fuelMonth:"दिसंबर 2026 · 1–31 दिसंबर तक लागू", nov:"नवंबर", dec:"दिसंबर", change:"बदलाव",
+    grade:"प्रकार", fuelNote:"ईंधन के दाम हर महीने गैसोलीन और डीज़ल मूल्य अनुवर्ती समिति तय करती है, जो महीने के आख़िरी दिन घोषित होते हैं। जनवरी 2027 के लिए अगला अपडेट 31 दिसंबर 2026 को अपेक्षित है।",
+    s98:"सुपर 98", s95:"स्पेशल 95", e91:"ई-प्लस 91", dsl:"डीज़ल", unitL:"AED प्रति लीटर",
+    metalsTitle:"सोना, चांदी और तेल", goldTitle:"दुबई में सोना", goldKarat:"कैरेट", goldPrice:"AED प्रति ग्राम",
+    spot:"स्पॉट भाव", silverTitle:"चांदी", silverCalc:"स्पॉट भाव से अनुमानित AED प्रति ग्राम", silverFormula:"प्रति औंस भाव (AED) ÷ 31.1035 = AED प्रति ग्राम",
+    brentTitle:"ब्रेंट क्रूड", brentNote:"उपलब्ध नवीनतम सेटलमेंट भाव: ICE फ़्रंट-मंथ, Dow Jones के अनुसार।",
+    eventsTitle:"कार्यक्रम", all:"सभी", shop:"खरीदारी", music:"संगीत", culture:"संस्कृति", sport:"खेल", biz:"व्यापार", food:"खान-पान", cars:"कार",
+    emAll:"सभी अमीरात", dubai:"दुबई", abudhabi:"अबू धाबी",
+    holidaysTitle:"सार्वजनिक अवकाश 2027", confirmed:"पुष्ट", expected:"अपेक्षित",
+    holNote:"इस्लामी अवकाश चाँद दिखने और कैबिनेट की आधिकारिक घोषणा पर निर्भर हैं। अपेक्षित तारीखें बदल सकती हैं। «समीक्षा बाकी» वाली जानकारी अभी किसी व्यक्ति ने जाँची नहीं है।",
+    settingsTitle:"सेटिंग्स", language:"भाषा", notif:"सूचनाएँ", notifGold:"सोने के भाव की सूचनाएँ", notifFuel:"ईंधन दाम की घोषणाएँ", notifHol:"अवकाश की याद (एक हफ़्ते पहले)", emirate:"पसंदीदा अमीरात",
+    sources:"स्रोत", verified:"सत्यापित", updated:"डेटा तिथि", sourceNote:"सोना: दुबई ज्वेलरी ग्रुप, बाज़ार खुलने पर दुबई खुदरा भाव, Khaleej Times के माध्यम से · चांदी और औंस: Khaleej Times के माध्यम से USD स्पॉट, 3.6725 AED/USD पर परिवर्तित · तेल: ICE ब्रेंट सेटलमेंट, Dow Jones के माध्यम से · ईंधन: गैसोलीन और डीज़ल मूल्य अनुवर्ती समिति, WAM के माध्यम से · अवकाश और कार्यक्रम: समीक्षा बाकी",
+    infoOnly:"केवल जानकारी के लिए। यह निवेश सलाह नहीं है।",
+    sample:"डेमो संस्करण: भाव 4–5 दिसंबर 2026 को सत्यापित किए गए। स्वचालित दैनिक अपडेट के लिए बैकएंड चाहिए (नोट्स देखें)।",
+    back:"वापस", open:"खोलें", days:"दिन", weekday:["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"]
+  }
+};
+
+/* ---------- STATE & ICONS ---------- */
+let S = { lang:"ar", screen:"home", evFilter:"all", evEm:"all", settings:{gold:true,fuel:true,hol:true} };
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  metals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+  fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V8l-3-3"/></svg>',
+  events:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  holidays:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>'
+};
+
+/* ---------- HELPERS ---------- */
+const t = k => T[S.lang][k];
+const pct = (a,b) => ((b-a)/a*100);
+const fmtPct = v => (v>=0?"▲ ":"▼ ") + Math.abs(v).toFixed(1) + "%";
+const cls = v => v>=0 ? "up" : "down";
+const pick = (o, key) => o[key] !== undefined ? o[key] : o[S.lang] || o.en;
+const fmtDate = iso => { const d=new Date(iso+"T00:00:00"); return d; };
+const monthShort = (d) => d.toLocaleDateString(S.lang==="ar"?"ar-AE":S.lang==="hi"?"hi-IN":"en-GB",{day:"numeric",month:"short"});
+const daysUntil = iso => { const today=new Date(); today.setHours(0,0,0,0); return Math.max(0, Math.ceil((new Date(iso+"T00:00:00") - today)/86400000)); };
+
+function spark(points, color, h=40) {
+  const vals = points.map(p=>p.v), min=Math.min(...vals), max=Math.max(...vals), range=(max-min)||1;
+  const pts = vals.map((v,i)=>`${(i/(vals.length-1||1))*100},${h-4-((v-min)/range)*(h-8)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 100 ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+}
+function bigChart(points, color) {
+  const W=320,H=120,P=28;
+  const vals=points.map(p=>p.v), min=Math.min(...vals), max=Math.max(...vals), range=(max-min)||1;
+  const xs = i => P + (i/(points.length-1||1))*(W-2*P);
+  const ys = v => H-22-((v-min)/range)*(H-40);
+  const pts = points.map((p,i)=>`${xs(i)},${ys(p.v)}`).join(" ");
+  const dots = points.map((p,i)=>`<circle cx="${xs(i)}" cy="${ys(p.v)}" r="3" fill="${color}"/><text class="axis" x="${xs(i)}" y="${H-4}" text-anchor="middle">${p.d}</text>`).join("");
+  const vtxt = points.map((p,i)=>`<text class="axis" x="${xs(i)}" y="${ys(p.v)-7}" text-anchor="middle" style="fill:var(--text)">${p.v}</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/>${dots}${vtxt}</svg>`;
+}
+const srcBlock = () => `<div class="src"><b>${t("sources")}:</b> ${t("sourceNote")}<br>${t("updated")}: ${DATA.asOf} · ${t("verified")}</div>`;
+
+/* ---------- SCREENS ---------- */
+function screenHome() {
+  const fuelRows = DATA.fuel.map(f=>{const c=pct(f.nov,f.dec);return `<div class="row"><span>${t(f.key)}</span><span class="pill ${cls(c)}">${fmtPct(c)} · <b>${f.dec.toFixed(2)}</b></span></div>`}).join("");
+  const ev = DATA.events.slice(0,2).map(eventCard).join("");
+  const nh = DATA.holidays[0];
+  const g = DATA.goldHist, gc = g.length > 1 ? pct(g[g.length-2].v, g[g.length-1].v) : 0;
+  const bc = DATA.brentHist.length > 1 ? pct(DATA.brentHist[DATA.brentHist.length-2].v, DATA.brentHist[DATA.brentHist.length-1].v) : 0;
+  const sh = DATA.silverHist; const sc = sh.length > 1 ? pct(sh[sh.length-2].v, sh[sh.length-1].v) : 0;
+  return `
+  <div class="top"><div><h1>Dayboard</h1><div class="sub">${t("tagline")}</div></div>
+    <div style="display:flex;gap:8px;align-items:center"><div class="lang-switch">${["ar","en","hi"].map(l=>`<button data-lang="${l}" class="${S.lang===l?"on":""}">${l==="ar"?"ع":l==="en"?"EN":"हि"}</button>`).join("")}</div>
+    <button class="icon-btn" data-go="settings" aria-label="${t("settings")}">${I.gear}</button></div></div>
+  <div class="content">
+    ${DATA.isSample ? `<div class="note">${t("sample")}</div>` : ""}
+    <h2 class="sec"><span>${t("prices")}</span><a data-go="metals">${t("viewAll")}</a></h2>
+    <div class="grid">
+      <div class="card tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--gold)"></span>${t("gold")}</div>
+        <div class="val">${DATA.gold["24"] != null ? DATA.gold["24"].toFixed(2) : "—"}</div><div class="unit">${t("perGram")}</div>
+        <div class="chg ${cls(gc)}">${fmtPct(gc)}</div>${spark(g,"var(--gold)")}</div>
+      <div class="card tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--silver)"></span>${t("silver")}</div>
+        <div class="val">${DATA.silverAEDg != null ? DATA.silverAEDg.toFixed(2) : "—"}</div><div class="unit">${t("perGram")}</div>
+        <div class="chg ${cls(sc)}">${fmtPct(sc)}</div>${spark(DATA.silverHist,"var(--silver)")}</div>
+      <div class="card wide tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--oil)"></span>${t("brent")}</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="val">${DATA.brentHist.length ? "$ " + DATA.brentHist.at(-1).v.toFixed(2) : "—"}</div><div class="unit">${t("perBarrel")}</div></div>
+        <div class="chg ${cls(bc)}">${fmtPct(bc)}</div></div>${spark(DATA.brentHist,"var(--oil)",44)}</div>
+    </div>
+    <h2 class="sec"><span>${t("nextHoliday")}</span><a data-go="holidays">${t("viewAll")}</a></h2>
+    ${nh ? `<div class="holiday" data-go="holidays"><div><small>${pick(nh,S.lang)}</small><div style="font-size:16px;font-weight:700;margin-top:4px">${pick(nh.dates,S.lang)}</div><small>${nh.status==="ok"?t("confirmed"):t("expected")}</small></div>
+      <div><div class="big">${daysUntil(nh.date)}</div><small>${t("daysLeft")}</small></div></div>` : `<div class="card unit">${t("noHoliday")}</div>`}
+    <h2 class="sec"><span>${t("fuelTitle")}</span><a data-go="fuel">${t("open")}</a></h2>
+    <div class="card"><div class="lbl" style="margin-bottom:4px">${t("fuelMonth")}</div>${fuelRows}</div>
+    <h2 class="sec"><span>${t("eventsTitle")}</span><a data-go="events">${t("viewAll")}</a></h2>
+    ${ev}
+    ${srcBlock()}
+  </div>${navBar()}`;
+}
+
+function screenMetals() {
+  const karats = ["24","22","21","18"].map(k=>`<tr><td>${k}K</td><td class="n">${DATA.gold[k] != null ? DATA.gold[k].toFixed(2) : "—"}</td></tr>`).join("");
+  const silverAED = DATA.silverAEDg != null ? DATA.silverAEDg.toFixed(2) : "—";
+  const bl = DATA.brentHist;
+  return `
+  <div class="top"><button class="back" data-go="home">‹ ${t("back")}</button><h1>${t("metalsTitle")}</h1><span></span></div>
+  <div class="content">
+    <div class="card"><div class="lbl"><span class="dot" style="background:var(--gold)"></span>${t("goldTitle")}</div>
+      <table><tr><th>${t("goldKarat")}</th><th class="n">${t("goldPrice")}</th></tr>${karats}</table>
+      <div class="lbl" style="margin-top:12px">${t("spot")}: ${DATA.goldOzAED != null ? DATA.goldOzAED.toLocaleString("en-US") + " AED / oz" : "—"}</div>
+      ${bigChart(DATA.goldHist,"var(--gold)")}</div>
+    <h2 class="sec"><span>${t("silverTitle")}</span></h2>
+    <div class="card"><div class="row"><span>${t("spot")}</span><span class="num">${DATA.goldOzAED != null && DATA.silverAEDg != null ? (DATA.silverAEDg * 31.1035).toFixed(2) + " AED / oz" : "—"}</span></div>
+      <div class="row"><span>${t("silverCalc")}</span><span class="num">${silverAED} AED</span></div>
+      <div class="formula">${t("silverFormula")}</div></div>
+    <h2 class="sec"><span>${t("brentTitle")}</span></h2>
+    <div class="card">${bl.length > 1 ? bigChart(bl,"var(--oil)") : `<div class="note">${S.lang==="ar" ? "بيانات برنت غير متوفرة حالياً" : S.lang==="hi" ? "ब्रेंट का डेटा अभी उपलब्ध नहीं है" : "Brent data not available yet"}</div>`}<div class="unit" style="margin-top:6px">${t("brentNote")}</div></div>
+    ${srcBlock()}
+  </div>${navBar()}`;
+}
+
+function screenFuel() {
+  const rows = DATA.fuel.map(f=>{const c=pct(f.nov,f.dec);return `<tr><td>${t(f.key)}</td><td class="n">${f.nov.toFixed(2)}</td><td class="n"><b>${f.dec.toFixed(2)}</b></td><td class="n ${cls(c)}">${fmtPct(c)}</td></tr>`}).join("");
+  return `
+  <div class="top"><button class="back" data-go="home">‹ ${t("back")}</button><h1>${t("fuelTitle")}</h1><span></span></div>
+  <div class="content">
+    <div class="lbl" style="margin-bottom:8px">${t("fuelMonth")} · ${t("unitL")}</div>
+    <div class="card"><table><tr><th>${t("grade")}</th><th class="n">${t("nov")}</th><th class="n">${t("dec")}</th><th class="n">${t("change")}</th></tr>${rows}</table></div>
+    <div class="note" style="margin-top:12px">${t("fuelNote")}</div>
+    ${srcBlock()}
+  </div>${navBar()}`;
+}
+
+function eventCard(e) {
+  const d = fmtDate(e.date);
+  const end = e.end ? " – " + monthShort(fmtDate(e.end)) : "";
+  return `<div class="event"><div class="datebox"><b>${d.getDate()}</b>${monthShort(d).split(" ").slice(-1)[0]}</div>
+    <div><h4>${pick(e,S.lang)}</h4><p>${pick(e.loc,S.lang)} · ${t(e.cat)}${end ? "<br>"+end.trim().replace("– ","→ ") : ""}</p>${e.reviewed === false ? `<span class="tag exp">${t("pendingReview")}</span>` : ""}</div></div>`;
+}
+
+function screenEvents() {
+  const cats = ["all","shop","music","culture","sport","biz","food","cars"];
+  const ems = ["all","dubai","abudhabi"];
+  const list = DATA.events.filter(e=>(S.evFilter==="all"||e.cat===S.evFilter)&&(S.evEm==="all"||e.emirate===S.evEm));
+  return `
+  <div class="top"><button class="back" data-go="home">‹ ${t("back")}</button><h1>${t("eventsTitle")}</h1><span></span></div>
+  <div class="content">
+    <div class="chips">${cats.map(c=>`<button class="chip ${S.evFilter===c?"on":""}" data-cat="${c}">${t(c)}</button>`).join("")}</div>
+    <div class="chips">${ems.map(m=>`<button class="chip ${S.evEm===m?"on":""}" data-em="${m}">${m==="all"?t("emAll"):t(m)}</button>`).join("")}</div>
+    ${list.length? list.map(eventCard).join("") : `<div class="card unit">—</div>`}
+    ${srcBlock()}
+  </div>${navBar()}`;
+}
+
+function screenHolidays() {
+  const items = DATA.holidays.map(h=>`<div class="event"><div class="datebox"><b>${fmtDate(h.date).getDate()}</b>${monthShort(fmtDate(h.date)).split(" ").slice(-1)[0]}</div>
+    <div><h4>${pick(h,S.lang)}</h4><p>${pick(h.dates,S.lang)}</p><span class="tag ${h.status}">${h.status==="ok"?t("confirmed"):t("expected")}</span>${h.reviewed === false ? `<span class="tag exp">${t("pendingReview")}</span>` : ""}</div></div>`).join("");
+  return `
+  <div class="top"><button class="back" data-go="home">‹ ${t("back")}</button><h1>${t("holidaysTitle")}</h1><span></span></div>
+  <div class="content">
+    <div class="note">${t("holNote")}</div>
+    ${items}
+    <div class="src">${t("sources")}: UAE Cabinet, FAHR · ${DATA.asOf}</div>
+  </div>${navBar()}`;
+}
+
+function screenSettings() {
+  const sw = (k,label) => `<div class="toggle-row"><span>${label}</span><button class="switch ${S.settings[k]?"on":""}" data-sw="${k}"></button></div>`;
+  return `
+  <div class="top"><button class="back" data-go="home">‹ ${t("back")}</button><h1>${t("settingsTitle")}</h1><span></span></div>
+  <div class="content">
+    <h2 class="sec"><span>${t("language")}</span></h2>
+    <div class="card"><div class="lang-switch" style="width:fit-content">${["ar","en","hi"].map(l=>`<button data-lang="${l}" class="${S.lang===l?"on":""}">${l==="ar"?"العربية":l==="en"?"English":"हिन्दी"}</button>`).join("")}</div></div>
+    <h2 class="sec"><span>${t("notif")}</span></h2>
+    <div class="card">${sw("gold",t("notifGold"))}${sw("fuel",t("notifFuel"))}${sw("hol",t("notifHol"))}</div>
+    <h2 class="sec"><span>${t("emirate")}</span></h2>
+    <div class="card"><div class="row"><span>${t("emAll")}</span><span>›</span></div></div>
+    <div class="src">${t("infoOnly")}</div>
+    <div class="src">${t("sources")}: ${t("sourceNote")}</div>
+  </div>${navBar()}`;
+}
+
+function navBar() {
+  const items = [["home","home"],["metals","metals"],["fuel","fuel"],["events","events"],["holidays","holidays"]];
+  return `<nav>${items.map(([k,ic])=>`<button data-go="${k}" class="${S.screen===k?"on":""}">${I[ic]}<span>${t(k)}</span></button>`).join("")}</nav>`;
+}
+
+/* ---------- RENDER & EVENTS ---------- */
+const SCREENS = { home:screenHome, metals:screenMetals, fuel:screenFuel, events:screenEvents, holidays:screenHolidays, settings:screenSettings };
+function render() {
+  const app = document.getElementById("app");
+  app.setAttribute("dir", T[S.lang].dir);
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = T[S.lang].dir;
+  app.innerHTML = SCREENS[S.screen]();
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-go],[data-lang],[data-cat],[data-em],[data-sw]");
+  if (!el) return;
+  if (el.dataset.lang) S.lang = el.dataset.lang;
+  if (el.dataset.go) S.screen = el.dataset.go;
+  if (el.dataset.cat) S.evFilter = el.dataset.cat;
+  if (el.dataset.em) S.evEm = el.dataset.em;
+  if (el.dataset.sw) S.settings[el.dataset.sw] = !S.settings[el.dataset.sw];
+  render();
+});
+render();
+</script>
+</body>
+</html>

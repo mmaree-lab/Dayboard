@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2027-01-01",
+    "status": "ok",
+    "en": "New Year's Day",
+    "ar": "رأس السنة الميلادية",
+    "hi": "नववर्ष दिवस",
+    "dates": {
+      "en": "Fri 1 Jan 2027",
+      "ar": "الجمعة ١ يناير ٢٠٢٧",
+      "hi": "शुक्र 1 जनवरी 2027"
+    },
+    "source_url": "https://gulfnews.com/living-in-uae/ask-us/uae-public-holidays-2027-1.500638729",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-03-09",
+    "status": "exp",
+    "en": "Eid Al Fitr",
+    "ar": "عيد الفطر",
+    "hi": "ईद अल-फ़ितर",
+    "dates": {
+      "en": "9–11 Mar 2027 (expected)",
+      "ar": "٩–١١ مارس ٢٠٢٧ (متوقع)",
+      "hi": "9–11 मार्च 2027 (अपेक्षित)"
+    },
+    "source_url": "https://propakistani.pk/2026/08/12/uae-announces-list-of-all-public-holidays-for-2027/",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-05-15",
+    "status": "exp",
+    "en": "Eid Al Adha",
+    "ar": "عيد الأضحى",
+    "hi": "ईद अल-अज़हा",
+    "dates": {
+      "en": "15–18 May 2027 (expected)",
+      "ar": "١٥–١٨ مايو ٢٠٢٧ (متوقع)",
+      "hi": "15–18 मई 2027 (अपेक्षित)"
+    },
+    "source_url": "https://gulfnews.com/living-in-uae/ask-us/uae-public-holidays-2027-how-to-maximise-annual-leave-1.500750732",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-08-14",
+    "status": "exp",
+    "en": "Prophet's Birthday",
+    "ar": "المولد النبوي الشريف",
+    "hi": "पैगंबर का जन्मदिन",
+    "dates": {
+      "en": "14 Aug 2027 (expected)",
+      "ar": "١٤ أغسطس ٢٠٢٧ (متوقع)",
+      "hi": "14 अगस्त 2027 (अपेक्षित)"
+    },
+    "source_url": "https://gulfnews.com/living-in-uae/ask-us/uae-public-holidays-2027-1.500638729",
+    "reviewed_by": ""
+  }
+]
