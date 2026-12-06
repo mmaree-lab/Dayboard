@@ -3,7 +3,7 @@ a good value with a bad one. Writes data/dayboard.json and data/status.json."""
 import json
 import logging
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .models import Record, ValidationError
@@ -21,6 +21,14 @@ def process(con, records: list[Record]) -> dict:
         except ValidationError as e:
             report["rejected"].append(str(e))
             log.error("rejected: %s", e)
+            continue
+        latest = store.last_date(con, rec.kind, rec.key)
+        if latest is None or rec.as_of <= latest:
+            # First load of a series (no baseline yet), or a backfill older than what we hold:
+            # store it; the move check only guards new day-over-day changes.
+            # History backfill: already older than what we hold, so it is not a new move to review.
+            store.upsert(con, rec)
+            report["published"] += 1
             continue
         prev = store.last_value(con, rec.kind, rec.key)
         if check_move(rec, prev):

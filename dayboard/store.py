@@ -25,6 +25,12 @@ def last_value(con, kind: str, key: str) -> float | None:
     return row[0] if row else None
 
 
+def last_date(con, kind: str, key: str):
+    row = con.execute("SELECT MAX(as_of) FROM records WHERE kind=? AND key=? AND value IS NOT NULL",
+                      (kind, key)).fetchone()
+    return date.fromisoformat(row[0]) if row and row[0] else None
+
+
 def upsert(con, rec: Record) -> None:
     con.execute("INSERT OR REPLACE INTO records VALUES (?,?,?,?,?,?,?,?,?)",
                 (rec.kind, rec.key, rec.as_of.isoformat(), rec.value, rec.unit,

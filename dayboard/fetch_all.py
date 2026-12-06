@@ -26,5 +26,6 @@ def _metals() -> list[Record]:
 
 
 def _oil() -> list[Record]:
+    from datetime import date, timedelta
     from .sources.fred import fetch_brent
-    return fetch_brent()
+    return fetch_brent(since=date.today() - timedelta(days=120))
