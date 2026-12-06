@@ -214,10 +214,15 @@ function bigChart(points, color) {
   const vals=points.map(p=>p.v), min=Math.min(...vals), max=Math.max(...vals), range=(max-min)||1;
   const xs = i => P + (i/(points.length-1||1))*(W-2*P);
   const ys = v => H-22-((v-min)/range)*(H-40);
+  const step = Math.max(1, Math.ceil(points.length/5));
+  const show = i => i % step === 0 || i === points.length-1;
   const pts = points.map((p,i)=>`${xs(i)},${ys(p.v)}`).join(" ");
-  const dots = points.map((p,i)=>`<circle cx="${xs(i)}" cy="${ys(p.v)}" r="3" fill="${color}"/><text class="axis" x="${xs(i)}" y="${H-4}" text-anchor="middle">${p.d}</text>`).join("");
-  const vtxt = points.map((p,i)=>`<text class="axis" x="${xs(i)}" y="${ys(p.v)-7}" text-anchor="middle" style="fill:var(--text)">${p.v}</text>`).join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/>${dots}${vtxt}</svg>`;
+  const marks = points.map((p,i)=> show(i)
+    ? `<circle cx="${xs(i)}" cy="${ys(p.v)}" r="3" fill="${color}"/>`+
+      `<text class="axis" x="${xs(i)}" y="${H-4}" text-anchor="middle">${p.d}</text>`+
+      `<text class="axis" x="${xs(i)}" y="${ys(p.v)-7}" text-anchor="middle" style="fill:var(--text)">${p.v}</text>`
+    : "").join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/>${marks}</svg>`;
 }
 const srcBlock = () => `<div class="src"><b>${t("sources")}:</b> ${t("sourceNote")}<br>${t("updated")}: ${DATA.asOf} · ${t("verified")}</div>`;
 
