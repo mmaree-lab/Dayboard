@@ -239,10 +239,10 @@ function screenHome() {
     <div class="grid">
       <div class="card tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--gold)"></span>${t("gold")}</div>
         <div class="val">${DATA.gold["24"] != null ? DATA.gold["24"].toFixed(2) : "—"}</div><div class="unit">${t("perGram")}</div>
-        <div class="chg ${cls(gc)}">${fmtPct(gc)}</div>${spark(g,"var(--gold)")}</div>
+        <div class="chg ${cls(gc)}">${g.length > 1 ? fmtPct(gc) : ""}</div>${spark(g,"var(--gold)")}</div>
       <div class="card tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--silver)"></span>${t("silver")}</div>
         <div class="val">${DATA.silverAEDg != null ? DATA.silverAEDg.toFixed(2) : "—"}</div><div class="unit">${t("perGram")}</div>
-        <div class="chg ${cls(sc)}">${fmtPct(sc)}</div>${spark(DATA.silverHist,"var(--silver)")}</div>
+        <div class="chg ${cls(sc)}">${sh.length > 1 ? fmtPct(sc) : ""}</div>${spark(DATA.silverHist,"var(--silver)")}</div>
       <div class="card wide tap" data-go="metals"><div class="lbl"><span class="dot" style="background:var(--oil)"></span>${t("brent")}</div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="val">${DATA.brentHist.length ? "$ " + DATA.brentHist.at(-1).v.toFixed(2) : "—"}</div><div class="unit">${t("perBarrel")}</div></div>
         <div class="chg ${cls(bc)}">${fmtPct(bc)}</div></div>${spark(DATA.brentHist,"var(--oil)",44)}</div>

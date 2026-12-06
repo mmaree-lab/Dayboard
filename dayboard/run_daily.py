@@ -46,6 +46,8 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     # Real fetchers are wired here in production. Exit non-zero if nothing was published, so CI alerts.
     from .fetch_all import fetch_all
-    status = run(fetch_all())
+    from .manual_fuel import load_manual_fuel
+    records = fetch_all() + load_manual_fuel()
+    status = run(records)
     print(json.dumps(status, ensure_ascii=False, indent=2))
     sys.exit(0 if status["published"] > 0 else 1)

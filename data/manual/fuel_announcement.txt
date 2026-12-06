@@ -1,0 +1,5 @@
+| Fuel Type | November | December Price | Price Cut |
+| Super 98 | AED 4.16 | AED 3.28 | 21% |
+| Special 95 | AED 4.04 | AED 3.16 | 22% |
+| E-Plus 91 | AED 3.97 | AED 3.09 | 22% |
+| Diesel | AED 4.75 | AED 4.24 | 11% |
