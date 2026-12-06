@@ -1,0 +1,58 @@
+name: dayboard-daily
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dayboard-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Restore database from the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: data/dayboard.db
+          key: dayboard-db-${{ github.run_id }}
+          restore-keys: dayboard-db-
+      - name: Pull data from sources
+        run: python -m dayboard.run_daily
+        env:
+          GOLDAPI_KEY: ${{ secrets.GOLDAPI_KEY }}
+      - name: Build installable app bundle
+        run: python -m dayboard.build_app
+      - name: Smoke-test every screen
+        run: node scripts/smoke_render.js data/site/index.html
+      - name: Save database for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/dayboard.db
+          key: dayboard-db-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: { name: dayboard-data, path: data/ }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: data/site }
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
