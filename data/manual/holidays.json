@@ -42,6 +42,20 @@
     "reviewed_by": ""
   },
   {
+    "date": "2027-06-06",
+    "status": "exp",
+    "en": "Hijri New Year",
+    "ar": "رأس السنة الهجرية",
+    "hi": "हिजरी नववर्ष",
+    "dates": {
+      "en": "Sun 6 Jun 2027 (expected)",
+      "ar": "الأحد ٦ يونيو ٢٠٢٧ (متوقع)",
+      "hi": "रविवार 6 जून 2027 (अपेक्षित)"
+    },
+    "source_url": "https://www.greythr.com/middle-east/wiki/acts/ct-uae/holidays/2027/",
+    "reviewed_by": ""
+  },
+  {
     "date": "2027-08-14",
     "status": "exp",
     "en": "Prophet's Birthday",
@@ -53,6 +67,34 @@
       "hi": "14 अगस्त 2027 (अपेक्षित)"
     },
     "source_url": "https://gulfnews.com/living-in-uae/ask-us/uae-public-holidays-2027-1.500638729",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-11-30",
+    "status": "exp",
+    "en": "Commemoration Day",
+    "ar": "يوم الشهيد",
+    "hi": "स्मरण दिवस",
+    "dates": {
+      "en": "Tue 30 Nov 2027 (expected)",
+      "ar": "الثلاثاء ٣٠ نوفمبر ٢٠٢٧ (متوقع)",
+      "hi": "मंगलवार 30 नवंबर 2027 (अपेक्षित)"
+    },
+    "source_url": "https://www.greythr.com/middle-east/wiki/acts/ct-uae/holidays/2027/",
+    "reviewed_by": ""
+  },
+  {
+    "date": "2027-12-02",
+    "status": "ok",
+    "en": "UAE National Day (Eid Al Etihad)",
+    "ar": "اليوم الوطني (عيد الاتحاد)",
+    "hi": "राष्ट्रीय दिवस (ईद अल-इत्तिहाद)",
+    "dates": {
+      "en": "Thu–Fri 2–3 Dec 2027",
+      "ar": "الخميس والجمعة ٢–٣ ديسمبر ٢٠٢٧",
+      "hi": "गुरुवार–शुक्रवार 2–3 दिसंबर 2027"
+    },
+    "source_url": "https://www.greythr.com/middle-east/wiki/acts/ct-uae/holidays/2027/",
     "reviewed_by": ""
   }
 ]
